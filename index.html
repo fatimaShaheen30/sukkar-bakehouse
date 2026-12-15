@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukkar Bakehouse — Bread, pastry and coffee in Heliopolis</title>
+<meta name="description" content="A bakehouse on a side street in Heliopolis. Sourdough and baladi bread out of the oven at 6:40, feteer and cardamom buns through the day, coffee by the cup. Order ahead for collection.">
+<meta name="theme-color" content="#fbf6ec">
+<meta property="og:title" content="Sukkar Bakehouse — Heliopolis, Cairo">
+<meta property="og:description" content="Bread out of the oven at 6:40. Sourdough, baladi, feteer, cardamom buns, coffee.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b1c14'/%3E%3Cpath d='M7 26V17a9 9 0 0 1 18 0v9' fill='none' stroke='%23e8b04b' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M13 21l3-4M18 21l3-4' stroke='%23e8b04b' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Serif+Display:ital@0;1&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6ec;
+    --paper-2:#f4ecdc;
+    --ink:#2b1c14;
+    --ink-soft:#5a4636;
+    --ink-mute:#8a7460;
+    --honey:#b97a1e;
+    --honey-lt:#e8b04b;
+    --cocoa:#6f3b2a;
+    --line:rgba(43,28,20,.18);
+    --line-2:rgba(43,28,20,.4);
+    --serif:"DM Serif Display",Georgia,serif;
+    --sans:"Karla","Helvetica Neue",Arial,sans-serif;
+    --hand:"Caveat","Segoe Script",cursive;
+    --pad:clamp(1.15rem,4vw,2.5rem);
+    --col:44rem;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);font-weight:400;
+    font-size:clamp(.98rem,.3vw + .9rem,1.05rem);line-height:1.66;-webkit-font-smoothing:antialiased;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(43,28,20,.045) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--cocoa)}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;line-height:1.06;letter-spacing:-.005em}
+  p{margin:0}
+  .col{max-width:var(--col);margin-inline:auto;padding-inline:var(--pad)}
+  .wide{max-width:70rem;margin-inline:auto;padding-inline:var(--pad)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:1rem;top:1rem;z-index:99;background:var(--ink);color:var(--paper);padding:.7rem 1rem;font-size:.8rem}
+  .kicker{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
+
+  /* ---------- header ---------- */
+  .head{border-bottom:1px solid var(--line-2);background:var(--paper)}
+  .head .wide{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:.9rem}
+  .head .left,.head .right{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
+  .head .right{text-align:right}
+  .head .right a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--honey)}
+  .mark{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);gap:.3rem}
+  .mark svg{width:38px;height:38px}
+  .mark b{font-family:var(--serif);font-size:1.5rem;font-weight:400;letter-spacing:.02em;line-height:1}
+  .mark small{font-size:.52rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
+  .nav{border-bottom:1px solid var(--line);background:var(--paper)}
+  .nav ul{display:flex;justify-content:center;gap:1.8rem;list-style:none;margin:0;padding:.6rem var(--pad);flex-wrap:wrap}
+  .nav a{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);font-weight:600;padding-bottom:.15rem;border-bottom:1px solid transparent}
+  .nav a:hover,.nav a:focus-visible{color:var(--cocoa);border-bottom-color:var(--honey)}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(2.2rem,5vw,3.8rem) clamp(1.6rem,3vw,2.6rem);position:relative;overflow:hidden}
+  .hero .wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(1.5rem,4vw,3.2rem);align-items:center}
+  .hero h1{font-size:clamp(2.5rem,6.4vw,4.9rem);margin:.8rem 0 1.1rem;max-width:13ch}
+  .hero h1 i{font-style:italic;color:var(--honey)}
+  .hero p{max-width:38ch;color:var(--ink-soft)}
+  .hero .hand{margin-top:1.4rem;font-family:var(--hand);font-size:1.45rem;line-height:1.25;color:var(--cocoa);max-width:20ch;transform:rotate(-1.2deg)}
+  .round{border-radius:50%;overflow:hidden;aspect-ratio:1;border:1px solid var(--line-2);background:var(--paper-2);position:relative}
+  .round img{width:100%;height:100%;object-fit:cover}
+  .round-wrap{position:relative}
+  .round-wrap .stamp{position:absolute;bottom:-1.1rem;left:-1.4rem;width:6.4rem;height:6.4rem;border-radius:50%;background:var(--paper);border:1px solid var(--line-2);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);box-shadow:0 6px 18px -12px rgba(43,28,20,.6)}
+  .stamp b{display:block;font-family:var(--serif);font-size:1.02rem;line-height:1.05}
+  .stamp span{display:block;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin-top:.25rem;font-weight:600}
+
+  /* ---------- today ---------- */
+  .today{padding-block:clamp(1.4rem,3vw,2.4rem)}
+  .board{border:1px solid var(--line-2);background:var(--paper-2);padding:1.4rem 1.3rem 1.5rem;position:relative}
+  .board:before{content:"";position:absolute;inset:.35rem;border:1px solid var(--line);pointer-events:none}
+  .board h2{font-size:1.7rem;margin-bottom:.15rem}
+  .board .sub{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
+  .board ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem}
+  .board li{display:flex;align-items:baseline;gap:.5rem;font-size:.97rem}
+  .board li .dots{flex:1;border-bottom:1px dotted var(--line-2);transform:translateY(-.25rem)}
+  .board li .price{font-variant-numeric:tabular-nums;font-weight:600;color:var(--cocoa)}
+  .board .note{font-family:var(--hand);font-size:1.3rem;color:var(--cocoa);margin-top:1rem;line-height:1.25;transform:rotate(-.6deg)}
+
+  /* ---------- menu ---------- */
+  .menu{padding-block:clamp(2rem,4.5vw,3.4rem)}
+  .menu-head{text-align:center;margin-bottom:2rem}
+  .menu-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+  .menu-head p{color:var(--ink-soft);max-width:40ch;margin:.5rem auto 0;font-size:.94rem}
+  .menu-group{margin-bottom:2.2rem}
+  .menu-group h3{font-size:1.3rem;display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem}
+  .menu-group h3:after{content:"";flex:1;height:1px;background:var(--line-2)}
+  .menu-group h3 span{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
+  dl.items{margin:0;display:grid;gap:.85rem}
+  .item{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;align-items:baseline}
+  .item dt{font-family:var(--serif);font-size:1.18rem;line-height:1.25}
+  .item dd{margin:0;font-weight:600;color:var(--cocoa);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item .desc{grid-column:1/-1;font-size:.88rem;color:var(--ink-mute);line-height:1.5}
+  .allergens{font-size:.78rem;color:var(--ink-mute);border-top:1px solid var(--line);padding-top:.9rem;margin-top:1.4rem}
+
+  /* ---------- strip photo ---------- */
+  .strip{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);background:var(--paper-2)}
+  .strip .wide{display:grid;grid-template-columns:1.15fr .85fr;gap:0;padding:0}
+  .strip img{width:100%;height:100%;min-height:16rem;max-height:26rem;object-fit:cover}
+  .strip .txt{padding:clamp(1.4rem,3vw,2.6rem);align-self:center}
+  .strip h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.7rem}
+  .strip p{color:var(--ink-soft);font-size:.95rem;max-width:36ch}
+  .strip .hand{font-family:var(--hand);font-size:1.35rem;color:var(--cocoa);margin-top:.9rem;transform:rotate(-.8deg)}
+
+  /* ---------- hours ---------- */
+  .hours{padding-block:clamp(2rem,4vw,3.2rem)}
+  .hours .wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem)}
+  .hours h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:.8rem}
+  table.hrs{width:100%;border-collapse:collapse;font-size:.94rem}
+  table.hrs th,table.hrs td{text-align:left;padding:.45rem 0;border-bottom:1px dotted var(--line-2);font-weight:400}
+  table.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  table.hrs .closed td{color:var(--ink-mute)}
+  .hrs-note{font-size:.82rem;color:var(--ink-mute);margin-top:.9rem;max-width:32ch}
+  .visit p{font-size:.94rem;color:var(--ink-soft);margin-bottom:.6rem}
+  .visit .addr{font-family:var(--serif);font-size:1.15rem;color:var(--ink);line-height:1.35;margin-bottom:.8rem}
+  .visit a{text-decoration:none;border-bottom:1px solid var(--honey)}
+
+  .snap{margin:1.4rem 0 0;background:#fff;padding:.55rem .55rem 0;border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(43,28,20,.7);transform:rotate(-1.1deg);max-width:22rem}
+  .snap img{width:100%;height:13.5rem;object-fit:cover}
+  .snap figcaption{font-family:var(--hand);font-size:1.05rem;color:var(--ink-mute);padding:.35rem .1rem .45rem}
+
+  /* ---------- order ---------- */
+  .order{background:var(--ink);color:#f0e5d4;padding-block:clamp(2.2rem,4.5vw,3.6rem);scroll-margin-top:1rem}
+  .order .wide{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.6rem,4vw,3.2rem)}
+  .order h2{font-size:clamp(2rem,3.6vw,2.9rem);color:#fbf6ec}
+  .order .kicker{color:#b09a83}
+  .order p.lead{color:#c9b7a1;font-size:.96rem;max-width:34ch;margin-top:.8rem}
+  .order .hand{font-family:var(--hand);font-size:1.4rem;color:var(--honey-lt);margin-top:1.2rem;transform:rotate(-1deg)}
+  form{display:grid;gap:1rem}
+  .field{display:grid;gap:.3rem}
+  .field label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#b09a83;font-weight:600}
+  .field input,.field select,.field textarea{font:inherit;font-size:.96rem;color:#fbf6ec;background:rgba(255,255,255,.05);border:1px solid rgba(240,229,212,.3);border-radius:0;padding:.72rem .8rem;width:100%}
+  .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#c9b7a1 50%),linear-gradient(135deg,#c9b7a1 50%,transparent 50%);background-position:calc(100% - 17px) 51%,calc(100% - 12px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .field select option{color:#2b1c14;background:#fbf6ec}
+  .field textarea{min-height:5.5rem;resize:vertical}
+  .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--honey-lt);outline-offset:1px}
+  .field .err{font-size:.76rem;color:#f2b39a;min-height:0}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#e09577;background:rgba(224,149,119,.08)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .submit{justify-self:start;font:inherit;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;background:var(--honey-lt);color:#2b1c14;border:1px solid var(--honey-lt);padding:.85rem 1.5rem;cursor:pointer;transition:background .18s,color .18s}
+  .submit:hover,.submit:focus-visible{background:transparent;color:var(--honey-lt)}
+  .form-note{font-size:.76rem;color:#a89179;max-width:44ch}
+  .done{border:1px solid var(--honey-lt);padding:1.5rem;background:rgba(232,176,75,.08)}
+  .done h3{font-size:1.5rem;color:#fbf6ec;margin-bottom:.4rem}
+  .done p{color:#c9b7a1;font-size:.94rem;max-width:44ch}
+  .done[hidden]{display:none}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--paper-2);border-top:1px solid var(--line-2);color:var(--ink-soft);font-size:.86rem}
+  .site-footer .wide{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:2rem;padding-block:2.4rem 1.2rem}
+  .site-footer b{font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--ink);display:block;margin-bottom:.4rem}
+  .site-footer ul{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.35rem}
+  .site-footer a{text-decoration:none;color:var(--ink-soft)}
+  .site-footer a:hover{color:var(--cocoa);text-decoration:underline}
+  .site-footer .kicker{display:block;margin-bottom:.2rem}
+  .legal{grid-column:1/-1;border-top:1px solid var(--line);margin-top:.6rem;padding-top:1rem;display:grid;gap:.3rem}
+  .legal p{font-size:.76rem;color:var(--ink-mute);max-width:78ch}
+
+  @media (max-width:860px){
+    .hero .wide,.strip .wide,.hours .wide,.order .wide{grid-template-columns:1fr}
+    .strip .wide{padding:0}
+    .strip img{min-height:13rem}
+    .site-footer .wide{grid-template-columns:1fr 1fr}
+    .site-footer .wide>div:first-child{grid-column:1/-1}
+    .head .wide{grid-template-columns:1fr auto 1fr;gap:.6rem}
+    .head .left{font-size:.64rem}
+  }
+  @media (max-width:640px){
+    .head .left{display:none}
+    .head .wide{grid-template-columns:1fr auto}
+    .head .right{order:2;font-size:.64rem}
+    .mark{align-items:flex-start}
+    .nav ul{gap:1rem;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-block:.55rem}
+    .nav a{font-size:.66rem;letter-spacing:.1em;white-space:nowrap}
+    .nav ul{gap:.85rem;justify-content:center}
+    .round-wrap{max-width:17rem;margin-inline:auto}
+    .round-wrap .stamp{width:5.4rem;height:5.4rem;left:-.8rem;bottom:-.8rem}
+    .row2{grid-template-columns:1fr}
+    .hero .hand{font-size:1.3rem}
+    .site-footer .wide{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wide">
+    <div class="left">Heliopolis, Cairo</div>
+    <a class="mark" href="#top" aria-label="Sukkar Bakehouse, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M7 33V19a13 13 0 0 1 26 0v14" fill="none" stroke="#b97a1e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M15 26l4-6M21 26l4-6" stroke="#6f3b2a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M4 33h32" stroke="#2b1c14" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <b>Sukkar</b>
+      <small>Bakehouse</small>
+    </a>
+    <div class="right">Open today <a href="#hours">7:00–19:00</a></div>
+  </div>
+</header>
+<nav class="nav" aria-label="Primary">
+  <ul>
+    <li><a href="#today">Today's bake</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#hours">Hours &amp; address</a></li>
+    <li><a href="#order">Order ahead</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <div class="wide">
+      <div>
+        <p class="kicker">Bread · pastry · coffee</p>
+        <h1>Bread out of the oven at <i>6:40</i>.</h1>
+        <p>We bake twice a day on a side street in Heliopolis: loaves and baladi at 6:40, feteer and buns at 15:30. When the tray is empty it is empty, so come early or order ahead and we will hold it.</p>
+        <p class="hand">Two bakes, one oven, no freezer.</p>
+      </div>
+      <div class="round-wrap">
+        <div class="round">
+          <img src="https://images.pexels.com/photos/31646078/pexels-photo-31646078/free-photo-of-cozy-bakery-display-in-merida-cafe.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A lit glass display case of pastries and small cakes in a warm bakery." loading="eager" decoding="async" width="800" height="800">
+        </div>
+        <div class="stamp"><b>Est. 6:40</b><span>Every morning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="today" id="today">
+    <div class="col">
+      <div class="board">
+        <p class="sub">On the counter now</p>
+        <h2>Today's bake</h2>
+        <ul>
+          <li><span>Country sourdough, 900g</span><span class="dots"></span><span class="price">EGP 140</span></li>
+          <li><span>Baladi flatbread, six to a bag</span><span class="dots"></span><span class="price">EGP 35</span></li>
+          <li><span>Cardamom buns, tray of four</span><span class="dots"></span><span class="price">EGP 120</span></li>
+          <li><span>Feteer meshaltet, plain</span><span class="dots"></span><span class="price">EGP 180</span></li>
+          <li><span>Date and tahini loaf</span><span class="dots"></span><span class="price">EGP 165</span></li>
+        </ul>
+        <p class="note">Sold out of basbousa by 11 yesterday. Ordering ahead is the safer bet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="col">
+      <div class="menu-head">
+        <p class="kicker">The list</p>
+        <h2>What we make</h2>
+        <p>A short menu on purpose. Everything here is made in the room behind the counter, in batches, by three people.</p>
+      </div>
+
+      <div class="menu-group">
+        <h3>Bread <span>baked at 6:40</span></h3>
+        <dl class="items">
+          <div class="item"><dt>Country sourdough</dt><dd>EGP 140</dd><div class="desc">A 900g loaf, 24-hour ferment, dark crust. Keeps three days in paper.</div></div>
+          <div class="item"><dt>Baladi flatbread</dt><dd>EGP 35</dd><div class="desc">Six to a bag, baked on the floor of the oven. Best within the hour.</div></div>
+          <div class="item"><dt>Date and tahini loaf</dt><dd>EGP 165</dd><div class="desc">Sourdough with whole dates and a ribbon of tahini through the middle.</div></div>
+          <div class="item"><dt>Whole wheat sandwich loaf</dt><dd>EGP 110</dd><div class="desc">Sliced to order. The one we make for people with children.</div></div>
+        </dl>
+      </div>
+
+      <div class="menu-group">
+        <h3>Pastry <span>baked at 15:30</span></h3>
+        <dl class="items">
+          <div class="item"><dt>Cardamom bun</dt><dd>EGP 45</dd><div class="desc">Laminated, knotted, rolled in crushed cardamom and sugar.</div></div>
+          <div class="item"><dt>Feteer meshaltet</dt><dd>EGP 180</dd><div class="desc">Layered with ghee, folded to order. Plain, or with honey and old cheese.</div></div>
+          <div class="item"><dt>Basbousa with tahini</dt><dd>EGP 40</dd><div class="desc">Semolina, yoghurt, a spoon of tahini in the syrup. Cut in squares.</div></div>
+          <div class="item"><dt>Croissant, plain or almond</dt><dd>EGP 55</dd><div class="desc">Three-day process, baked twice a day. Almond costs 15 more.</div></div>
+        </dl>
+      </div>
+
+      <div class="menu-group">
+        <h3>Coffee <span>by the cup</span></h3>
+        <dl class="items">
+          <div class="item"><dt>Espresso</dt><dd>EGP 45</dd><div class="desc">A rotating single origin, currently a washed Ethiopian.</div></div>
+          <div class="item"><dt>Flat white</dt><dd>EGP 65</dd><div class="desc">Six ounces, whole milk, no syrup unless you ask.</div></div>
+          <div class="item"><dt>Turkish coffee</dt><dd>EGP 40</dd><div class="desc">Ground fine on the premises, made on the sand as it should be.</div></div>
+          <div class="item"><dt>Iced cardamom latte</dt><dd>EGP 75</dd><div class="desc">The summer order. Cardamom syrup made here, not bought.</div></div>
+        </dl>
+      </div>
+      <p class="allergens">Everything is made in one kitchen, so we cannot promise a loaf without traces of nuts, sesame or gluten. Tell us at the counter and we will tell you honestly what is in a bake.</p>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wide">
+      <img src="https://images.pexels.com/photos/10655957/pexels-photo-10655957.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Croissants, cinnamon rolls and pastries packed close together on a bakery tray." loading="lazy" decoding="async" width="1200" height="800">
+      <div class="txt">
+        <p class="kicker">The second bake</p>
+        <h2>Fifteen thirty, every day.</h2>
+        <p>The afternoon bake is the one the neighbourhood waits for. Buns come out at half past three and the tray usually lasts until five.</p>
+        <p class="hand">Ask for the corner piece. It has the most sugar on it.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="hours" id="hours">
+    <div class="wide">
+      <div>
+        <p class="kicker">Hours</p>
+        <h2>When we are open</h2>
+        <table class="hrs">
+          <caption class="skip">Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Saturday – Thursday</th><td>7:00 – 19:00</td></tr>
+            <tr><th scope="row">Friday</th><td>8:00 – 14:00</td></tr>
+            <tr class="closed"><th scope="row">Last bake</th><td>17:30</td></tr>
+          </tbody>
+        </table>
+        <p class="hrs-note">Ramadan hours go up in the window a week before the month starts, and we post them here the same day.</p>
+      </div>
+      <div class="visit">
+        <p class="kicker">Find us</p>
+        <h2>The shop</h2>
+        <p class="addr">14 Sharia Al Ahram,<br>Heliopolis, Cairo</p>
+        <p>Two streets behind the metro, a green door and a queue that moves quickly. Six seats inside, two tables on the pavement.</p>
+        <p><a href="tel:+201000000000">+20 100 000 0000</a><br><a href="mailto:hello@sukkar-bakehouse.example">hello@sukkar-bakehouse.example</a></p>
+        <figure class="snap">
+          <img src="https://images.pexels.com/photos/40408093/pexels-photo-40408093/free-photo-of-busy-bakery-counter-with-assorted-pastries.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Customers at a bakery counter choosing from trays of pastries under warm lights." loading="lazy" decoding="async" width="800" height="533">
+          <figcaption>Saturday morning, about twenty past eight.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wide">
+      <div>
+        <p class="kicker">Order ahead</p>
+        <h2>We will hold it for you.</h2>
+        <p class="lead">Send this the day before and we set your bake aside with your name on it. Collection only; we do not deliver.</p>
+        <p class="hand">Bread waits for nobody, but it will wait for you until 18:00.</p>
+      </div>
+      <div>
+        <form id="order-form" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-err">
+              <span class="err" id="name-err" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="phone">Telephone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phone-err">
+              <span class="err" id="phone-err" role="alert"></span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="day">Collection day</label>
+              <input id="day" name="day" type="date" aria-describedby="day-err">
+              <span class="err" id="day-err" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="slot">Collection time</label>
+              <select id="slot" name="slot" aria-describedby="slot-err">
+                <option value="">Choose one</option>
+                <option>7:00 – 9:00</option>
+                <option>9:00 – 12:00</option>
+                <option>12:00 – 15:00</option>
+                <option>15:30 – 19:00</option>
+              </select>
+              <span class="err" id="slot-err" role="alert"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="items">What would you like?</label>
+            <textarea id="items" name="items" placeholder="Two country loaves, a bag of baladi, four cardamom buns." aria-describedby="items-err"></textarea>
+            <span class="err" id="items-err" role="alert"></span>
+          </div>
+          <button class="submit" type="submit">Send the order</button>
+          <p class="form-note">We confirm by telephone within the hour we are open. Payment at the counter when you collect.</p>
+        </form>
+        <div class="done" id="done" hidden aria-live="polite">
+          <h3>Order received.</h3>
+          <p id="done-text">We will telephone to confirm, and your bake will be bagged with your name on it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wide">
+    <div>
+      <b>Sukkar Bakehouse</b>
+      <p>A small bakehouse in Heliopolis, Cairo. Sourdough, baladi, feteer and buns, baked twice a day, with coffee by the cup.</p>
+    </div>
+    <div>
+      <span class="kicker">Shop</span>
+      <ul>
+        <li><a href="#today">Today's bake</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Hours &amp; address</a></li>
+        <li><a href="#order">Order ahead</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="kicker">Visit</span>
+      <ul>
+        <li>14 Sharia Al Ahram</li>
+        <li>Heliopolis, Cairo</li>
+        <li><a href="tel:+201000000000">+20 100 000 0000</a></li>
+        <li><a href="mailto:hello@sukkar-bakehouse.example">hello@sukkar-bakehouse.example</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>© 2026 Sukkar Bakehouse.</p>
+      <p>Sukkar Bakehouse is a fictional bakery. This page is a self-initiated design-to-code sample, built in HTML and CSS by Fatima Shaheen. Menu, prices, hours and contact details are placeholders.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('order-form'),done=document.getElementById('done'),doneText=document.getElementById('done-text');
+  function fieldOf(el){return el.closest('.field');}
+  function setError(el,msg){
+    var f=fieldOf(el),err=f.querySelector('.err');
+    if(msg){f.classList.add('invalid');el.setAttribute('aria-invalid','true');err.textContent=msg;}
+    else{f.classList.remove('invalid');el.removeAttribute('aria-invalid');err.textContent='';}
+  }
+  var today=new Date();today.setHours(0,0,0,0);
+  var rules={
+    name:function(v){return v.trim().length>=2?'':'We need a name for the bag.';},
+    phone:function(v){return v.replace(/[^\d]/g,'').length>=8?'':'A number we can call to confirm.';},
+    day:function(v){
+      if(!v)return 'Tell us which day you will collect.';
+      var d=new Date(v+'T00:00:00');
+      if(isNaN(d))return 'That date does not look right.';
+      if(d<today)return 'That day has passed. Pick today or later.';
+      return '';
+    },
+    slot:function(v){return v?'':'Choose a collection window.';},
+    items:function(v){return v.trim().length>=8?'':'A line about what you would like, so we can set it aside.';}
+  };
+  Object.keys(rules).forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('blur',function(){setError(el,rules[id](el.value));});
+    el.addEventListener('input',function(){if(fieldOf(el).classList.contains('invalid'))setError(el,rules[id](el.value));});
+    el.addEventListener('change',function(){setError(el,rules[id](el.value));});
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null;
+    Object.keys(rules).forEach(function(id){
+      var el=document.getElementById(id),msg=rules[id](el.value);
+      setError(el,msg);
+      if(msg&&!first)first=el;
+    });
+    if(first){first.focus();return;}
+    var name=document.getElementById('name').value.trim().split(' ')[0];
+    var day=document.getElementById('day').value;
+    var slot=document.getElementById('slot').value;
+    var when=new Date(day+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    doneText.textContent='Thank you, '+name+'. Your order is in for '+when+', '+slot+'. We will telephone to confirm, and it will be bagged with your name on it.';
+    form.hidden=true;done.hidden=false;done.setAttribute('tabindex','-1');done.focus();
+  });
+})();
+</script>
+</body>
+  </html>
